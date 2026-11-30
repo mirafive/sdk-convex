@@ -35,6 +35,7 @@ import {
   type IdentifyInput,
   type MiraOptions,
   type PersonErasure,
+  type RetractReason,
   type RevenueInput,
   type TouchpointInput,
   type TrackInput,
@@ -48,6 +49,7 @@ export type {
   IdentifyInput,
   MiraOptions,
   PersonErasure,
+  RetractReason,
   RevenueInput,
   TouchpointInput,
   TrackInput,
@@ -64,7 +66,15 @@ export type MiraEvent =
   | ({ method: "identify" } & IdentifyInput & Dedupe)
   | ({ method: "group" } & GroupInput & Dedupe)
   | ({ method: "revenue" } & RevenueInput & Dedupe)
-  | ({ method: "touchpoint" } & TouchpointInput & Dedupe);
+  | ({ method: "touchpoint" } & TouchpointInput & Dedupe)
+  | {
+      method: "retract";
+      /** The `event_id` of the event to withdraw. */
+      target: string;
+      reason?: RetractReason;
+      eventId?: undefined;
+      dedupeKey?: undefined;
+    };
 
 /** The part of a Convex mutation or action context this package uses. */
 export interface SchedulerCtx {
@@ -122,6 +132,11 @@ export class MiraConvex<Events extends EventMap = EventMap> {
 
   touchpoint(ctx: SchedulerCtx, input: TouchpointInput & Dedupe): Promise<void> {
     return this.schedule(ctx, [{ method: "touchpoint", ...input }]);
+  }
+
+  /** Withdraws an event sent before (a lead your CRM marked as spam), after the mutation commits. */
+  retract(ctx: SchedulerCtx, eventId: string, reason?: RetractReason): Promise<void> {
+    return this.schedule(ctx, [{ method: "retract", target: eventId, reason }]);
   }
 
   /** Several events in one scheduled delivery. */
@@ -185,6 +200,11 @@ export class MiraConvex<Events extends EventMap = EventMap> {
 
     for (const item of events) {
       const before = errors.length;
+      if (item.method === "retract") {
+        mira.retract(item.target, item.reason);
+        if (errors.length > before) invalid += 1;
+        continue;
+      }
       const eventId =
         item.eventId ?? (item.dedupeKey ? await eventIdFor(item.dedupeKey) : undefined);
       const { method, dedupeKey: _, ...input } = item as MiraEvent & { method: unknown };

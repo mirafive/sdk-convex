@@ -5,10 +5,10 @@
     "": {
       "name": "@mirafive/convex",
       "dependencies": {
-        "@mirafive/node": "^2.3.1",
+        "@mirafive/node": "^2.4.0",
       },
       "devDependencies": {
-        "@mirafive/protocol": "^2.3.0",
+        "@mirafive/protocol": "^2.7.0",
         "@types/bun": "^1.4.4",
         "oxfmt": "^0.78.0",
         "oxlint": "^1.93.0",
@@ -18,9 +18,9 @@
     },
   },
   "packages": {
-    "@mirafive/node": ["@mirafive/node@2.3.1", "", { "dependencies": { "@mirafive/protocol": "^2.3.0" } }, "sha512-9jJ2IYdc0LwcviHOUwhXZ1u0Ah0gYqFmMnG1FLRwejFxYJxNTT6K6lDfLN054GbDhTWymV4GebbUGc4YsJL8sQ=="],
+    "@mirafive/node": ["@mirafive/node@2.4.0", "", { "dependencies": { "@mirafive/protocol": "^2.7.0" } }, "sha512-3Bs7x9dB183lRbpb7MwGEW+xMtrzt583dCvG11e06w3Bl7759XngKHxD+RJnegSTBQvL+iCSgbH5HPrVILkxyQ=="],
 
-    "@mirafive/protocol": ["@mirafive/protocol@2.3.0", "", { "bin": { "mirafive-validate": "dist/cli.js" } }, "sha512-XCBV7CsJ8AVnExrK4sY+GwBYCOpoRp1ucazUzc35R83Vu+hEPe3m1YlgRAASxuHcTIaU3Lmbj7ZVc1oNH+QH4g=="],
+    "@mirafive/protocol": ["@mirafive/protocol@2.7.0", "", { "bin": { "mirafive-validate": "dist/cli.js" } }, "sha512-LCzfWU/6b7G2VwzfXuTLYAt3CzWId4P7yTJmi1wEfUKlhfvtNcSEyBXxT3y38oR7USpZ4+RXDTbn3i2MrYyMIg=="],
 
     "@oxfmt/binding-android-arm-eabi": ["@oxfmt/binding-android-arm-eabi@0.78.0", "", { "os": "android", "cpu": "arm" }, "sha512-1x9NPGQG5WMOOT8spRP4hPbeqwB/P9ayxFo4EUDSle6mLmtYRqE6suXgHr93/S2nnszy77LlIa8klkKdWtHbMw=="],
 

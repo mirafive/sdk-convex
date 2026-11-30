@@ -56,6 +56,18 @@ describe("MiraConvex", () => {
     expect(scheduled[1]?.args.events[0]).not.toHaveProperty("product");
   });
 
+  test("retract schedules the withdrawn id, without a reason when none is given", async () => {
+    const { ctx, scheduled } = fakeCtx();
+    const mira = new MiraConvex(DELIVER, options);
+    const withdrawn = await eventIdFor("lead:81");
+    await mira.retract(ctx, withdrawn);
+    await mira.retract(ctx, withdrawn, "duplicate");
+    expect(scheduled.map((item) => item.args.events[0])).toEqual([
+      { method: "retract", target: withdrawn },
+      { method: "retract", target: withdrawn, reason: "duplicate" },
+    ]);
+  });
+
   test("a failing scheduler never fails the mutation", async () => {
     const errors: string[] = [];
     const mira = new MiraConvex(DELIVER, {
@@ -89,10 +101,11 @@ describe("MiraConvex", () => {
         dedupeKey: "order:1:revenue",
       },
       { method: "touchpoint", kind: "survey", userId: "u1", source: "podcast" },
+      { method: "retract", target: await eventIdFor("lead:81"), reason: "spam" },
       { method: "touchpoint", kind: "survey", userId: "u1" } as never,
     ]);
     // The last one is invalid on purpose: a touchpoint needs a channel or a source.
-    expect(result.sent).toBe(5);
+    expect(result.sent).toBe(6);
     expect(result.failed).toBe(1);
     expect(fake.events[0]?.event_id).toBe(await eventIdFor("order:1:paid"));
     expect(fake.events.map((event) => event.event)).toEqual([
@@ -101,7 +114,12 @@ describe("MiraConvex", () => {
       "$group",
       "$revenue",
       "$touchpoint",
+      "$retract",
     ]);
+    expect(fake.events[5]?.properties).toEqual({
+      event_id: await eventIdFor("lead:81"),
+      reason: "spam",
+    });
     for (const event of fake.events) {
       expect(validateEvent(event)).toEqual([]);
       expect(event.kind).toBeUndefined();

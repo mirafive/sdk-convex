@@ -65,6 +65,7 @@ export const pay = mutation({
 | `mira.group(ctx, { groupId, traits? })`                                       | The company or account                                                                |
 | `mira.revenue(ctx, { amount, currency, entryId?, subscription?, … })`         | Money for the revenue ledger                                                          |
 | `mira.touchpoint(ctx, { kind, source \| channel, userId \| anonymousId, … })` | A touchpoint that is not a visit                                                      |
+| `mira.retract(ctx, eventId, reason?)`                                         | Withdraws an event sent before (`reason`: `duplicate`, `spam`, `test`, `other`)       |
 | `mira.schedule(ctx, events)`                                                  | Several at once (`{ method: "track", … }`)                                            |
 | `mira.deliver(events)`                                                        | Sends now; for the internal action. Returns `{ sent, failed, errors }`, never throws. |
 

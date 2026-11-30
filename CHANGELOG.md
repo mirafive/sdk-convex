@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.3.0 — 2026-11-30
+
+### Added
+
+- `mira.retract(ctx, eventId, reason?)` withdraws an event sent before, as `$retract`, after the
+  mutation commits: a lead your CRM deleted or marked as spam. Also `{ method: "retract", target,
+  reason? }` for `schedule`, and the `RetractReason` type. See `@mirafive/node` 2.4.0.
+
+### Changed
+
+- Needs `@mirafive/node` 2.4.0 or later.
+
 ## 2.2.0 — 2026-11-10
 
 ### Added
