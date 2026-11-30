@@ -1,3 +1,5 @@
+> **Moved.** This package now lives in [mirafive/sdk-js](https://github.com/mirafive/sdk-js/tree/main/packages/convex). This repository is archived: open issues and pull requests there.
+
 # @mirafive/convex
 
 MIRA FIVE for [Convex](https://convex.dev): track events and revenue from mutations. A mutation
